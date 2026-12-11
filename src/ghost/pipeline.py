@@ -89,21 +89,32 @@ def ghost(
 
     Parameters
     ----------
-    X, genes, regulations:
-        Cell-by-gene matrix, unique gene names, and ``(regulator, target, sign)``
-        triples with sign in ``{-1, 0, 1}``.
-    k, alpha, epsilon, rho:
-        Number of PCs, regulatory weight, entropic regularisation and optional
-        self-transport penalty (the diagonal of the cost).
+    X:
+        Cell-by-gene expression matrix.
+    genes:
+        Unique gene names, one per column of ``X``.
+    regulations:
+        ``(regulator, target, sign)`` triples with sign in ``{-1, 0, 1}``.
+    k:
+        Number of principal components.
+    alpha:
+        Weight of the regulation in the cost.
+    epsilon:
+        Entropic regularisation.
+    rho:
+        Self-transport penalty, the diagonal of the cost. Optional.
     m_a:
         Strictly positive cell masses summing to one; uniform by default.
-    u_ij, d_ij:
-        Nonnegative weights of activating and repressing edges: scalars,
-        mappings keyed by ``(regulator, target)`` or regulator-by-target matrices.
-    centering, whiten:
-        Where the regulatory field is expanded (``"mean"``, ``"origin"`` or a
-        vector) and which second moment whitens it (``"centre"``, ``"mean"`` or
-        ``"identity"``). These affect the regulatory field only.
+    u_ij:
+        Nonnegative weights of activating edges: a scalar, a mapping keyed by
+        ``(regulator, target)`` or a regulator-by-target matrix.
+    d_ij:
+        The same for repressing edges.
+    centering:
+        Where the regulatory field is expanded: ``"mean"``, ``"origin"`` or a vector.
+    whiten:
+        Second moment that whitens the regulatory field: ``"centre"``, ``"mean"`` or
+        ``"identity"``.
     center:
         Mean-centre before PCA. ``False`` uses the raw second moment, which
         changes the retained subspace and hence the plan.
