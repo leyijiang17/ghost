@@ -43,13 +43,13 @@ print(res.sign_check.fraction)      # 1.0: both regulations respected
 
 ## Examples
 
-| notebook | shows |
-|---|---|
-| [`quickstart`](examples/quickstart.ipynb) | the closed system, on a noisy circle |
-| [`step_by_step`](examples/step_by_step.ipynb) | the same run, one function at a time |
-| [`nirvana`](examples/nirvana.ipynb) | birth and death with a nirvana state |
-| [`hodge`](examples/hodge.ipynb) | Hodge potential and terminal reachability, on a pair of pants |
-| [`cell_cycle`](examples/cell_cycle.ipynb) | proliferating fibroblasts, from spliced and unspliced counts (downloads 36 MB) |
+| notebook                                       | shows                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| [`quickstart`](examples/quickstart.ipynb)     | the closed system, on a noisy circle                                           |
+| [`step_by_step`](examples/step_by_step.ipynb) | the same run, one function at a time                                           |
+| [`nirvana`](examples/nirvana.ipynb)           | birth and death with a nirvana state                                           |
+| [`hodge`](examples/hodge.ipynb)               | Hodge potential and terminal reachability, on a pair of pants                  |
+| [`cell_cycle`](examples/cell_cycle.ipynb)     | proliferating fibroblasts, from spliced and unspliced counts (downloads 36 MB) |
 
 The examples also need `matplotlib`, `scikit-image` (`hodge`) and `scanpy` (`cell_cycle`): `pip install "ghost-ot[dev]"`.
 
@@ -59,7 +59,7 @@ See [`citation.md`](citation.md).
 
 ## AI declaration
 
-Claude (Anthropic) assisted with restructuring this package, its tests and its
+Claude (Anthropic) assisted with the construction of this package, its tests and its
 documentation. The authors reviewed the output and take responsibility for it.
 
 ## Licence
