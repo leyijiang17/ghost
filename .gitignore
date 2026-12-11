@@ -9,3 +9,5 @@ dist/
 .ipynb_checkpoints/
 .DS_Store
 examples/data/
+docs/_build/
+docs/examples/*.ipynb

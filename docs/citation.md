@@ -1,0 +1,4 @@
+# Citation
+
+```{include} ../citation.md
+```
