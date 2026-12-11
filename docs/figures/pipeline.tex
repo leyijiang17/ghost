@@ -1,0 +1,90 @@
+% Data flow of GHOST. Build the SVG that the documentation includes with
+%   pdflatex pipeline.tex && pdftocairo -svg pipeline.pdf pipeline.svg
+\documentclass[border=2pt]{standalone}
+
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds}
+
+\newcommand{\BG}{B_G}
+\newcommand{\BGt}{\widetilde B_G}
+
+% categories: fill and outline
+\definecolor{preF}{HTML}{DCE9F6}  \definecolor{preE}{HTML}{4F81B0}
+\definecolor{costF}{HTML}{FBE5C4} \definecolor{costE}{HTML}{C98A2E}
+\definecolor{otF}{HTML}{D0ECD6}   \definecolor{otE}{HTML}{3F9B5B}
+\definecolor{downF}{HTML}{E5D9F1} \definecolor{downE}{HTML}{7C58A6}
+
+\begin{document}
+\begin{tikzpicture}[
+  every node/.style={inner sep=2pt},
+  box/.style={draw, rounded corners=2pt, minimum width=3.9cm, minimum height=0.62cm,
+              font=\scriptsize\ttfamily, align=center},
+  pre/.style={box, fill=preF, draw=preE},
+  cost/.style={box, fill=costF, draw=costE},
+  ot/.style={box, fill=otF, draw=otE},
+  down/.style={box, fill=downF, draw=downE},
+  lab/.style={font=\scriptsize, text=black!65, inner sep=1pt},
+  key/.style={font=\scriptsize\sffamily, anchor=west, inner sep=1pt},
+  >={Stealth[length=4pt]}, thick, black!80,
+  show background rectangle, background rectangle/.style={fill=white},
+  inner frame sep=6pt]
+
+% preprocessing
+\node[pre] (val)  at ( 0,    0)    {validate\_inputs};
+\node[pre] (mass) at ( 4.9,  0)    {prepare\_masses};
+\node[pre] (G)    at (-4.9, -1.55) {build\_regulation\_matrix};
+\node[pre] (pca)  at ( 4.9, -1.55) {weighted\_pca};
+
+% cost computation
+\node[cost] (cw)   at (-5.2,-3.1)  {resolve\_regulatory\_centre\\regulatory\_whitening};
+\node[cost] (cmp)  at ( 0,   -3.1) {regulatory\_compatibility};
+\node[cost] (dist) at ( 4.9, -3.1) {squared\_pc\_distances};
+\node[cost] (scl)  at ( 0,   -4.65) {match\_compatibility\_scale};
+\node[cost] (ec)   at ( 0,   -6.2) {form\_effective\_cost};
+
+% OT solver
+\node[ot] (sk)   at ( 0,   -7.75) {solve\_entropic\_ot};
+\node[ot] (open) at (-6.5,-7.75) {solve\_open\_ot};
+
+% downstream
+\node[down] (dyn)  at (-2.4, -9.3)  {transition\_dynamics};
+\node[down] (op)   at ( 2.4, -9.3)  {reconstruct\_operator};
+\node[down] (ang)  at (-2.4,-10.85) {angular\_diagnostic};
+\node[down] (sig)  at ( 2.4,-10.85) {check\_signs};
+\node[down] (hodge) at (-6.5, -9.3)  {complete\_graph\_hodge};
+\node[down] (reach) at (-6.5,-10.85) {reachability\_graph};
+
+% arrows (aimed at the box centres, stopping at the border)
+\draw[->] (val.south west) -- node[lab,above left]{genes, edges} (G.north east);
+\draw[->] (val.south east) -- node[lab,above right]{$X$} (pca.north west);
+\draw[->] (mass) -- node[lab,right]{$m$} (pca);
+\draw[->] (G.south east) -- node[lab,above right,pos=0.35]{$G$} (cmp.north west);
+\draw[->] (pca.south west) -- node[lab,above left,pos=0.5]{$\mu,U,\Lambda,\tilde X$} (cmp.north east);
+\draw[->] (pca) -- node[lab,right]{$z$} (dist);
+\draw[->] (cw) -- node[lab,above]{$c,W$} (cmp);
+\draw[->] (dist.south west) -- node[lab,above right,pos=0.5]{$D$} (scl.north east);
+\draw[->] (dist.south) |- node[lab,pos=0.25,right]{$D$} (ec.east);
+\draw[->] (cmp) -- node[lab,right]{$\BG$} (scl);
+\draw[->] (scl) -- node[lab,right]{$\BGt$} (ec);
+\draw[->] (ec) -- node[lab,right]{$C$} (sk);
+\draw[->] (ec) -- node[lab,above,pos=0.55]{$C$} (open);
+\draw[->] (sk) -- node[lab,above left,pos=0.4]{$P$} (dyn);
+\draw[->] (sk) -- node[lab,above right,pos=0.4]{$P$} (op);
+\draw[->] (dyn) -- node[lab,right]{$K$} (ang);
+\draw[->] (op) -- node[lab,right]{$\hat A$} (sig);
+\draw[->] (open) -- node[lab,right]{$P$} (hodge);
+\draw[->] (hodge) -- node[lab,right]{$\phi$} (reach);
+\draw[->,dashed] (mass.east) -- ++(0.65,0) |- node[lab,pos=0.25,right]{$m$} (sk.east);
+
+% legend
+\node[lab,anchor=west] at (4.95,-8.55) {\sffamily function};
+\foreach \f/\e/\t [count=\i from 0] in
+  {preF/preE/preprocessing, costF/costE/cost computation,
+   otF/otE/OT solver, downF/downE/downstream}
+  {\node[draw=\e, fill=\f, rounded corners=1pt, minimum size=0.3cm, inner sep=0pt]
+     (sw\i) at (5.15,{-9.1-0.5*\i}) {};
+   \node[key] at ($(sw\i.east)+(0.12,0)$) {\t};}
+\end{tikzpicture}
+\end{document}
