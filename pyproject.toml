@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghost-ot"
+version = "0.1.0"
+description = "Gene-regulation and Homeostasis in Optimal Single-cell Transport"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Heather A. Harrington" },
+    { name = "Asgar Jamneshan" },
+    { name = "Leyi Jiang" },
+    { name = "Martin Keller-Ressel" },
+    { name = "Kelly Maggs" },
+    { name = "Maximilian Wiesmann" },
+]
+keywords = ["optimal transport", "single-cell", "gene regulation", "Hodge decomposition"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pot>=0.9"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "build", "matplotlib", "scikit-image", "scanpy", "nbconvert", "ipykernel"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghost"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+extend-exclude = ["*.ipynb"]
