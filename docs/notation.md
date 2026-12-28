@@ -49,7 +49,7 @@ The sign check asks whether $r\,\hat A_{ji} > 0$ for every regulation $(i, j, r)
 [`ghost.ghost`](api.rst) runs steps 1 to 6 for a closed system. The notebook
 [step by step](examples/step_by_step.ipynb) calls them one at a time.
 
-```{figure}
+```{figure} figures/pipeline.svg
 :alt: Data flow of GHOST, with the functions coloured by role
 :width: 100%
 :align: center
