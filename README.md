@@ -10,8 +10,6 @@ From the optimal plan it reads off the transition kernel, the gene-gene operator
 *nirvana* state models birth and death, and a Hodge decomposition splits the
 resulting flow into a potential and a divergence-free part.
 
-The package takes arrays and returns arrays. It loads no data and draws no plots.
-
 ## Install
 
 ```bash
