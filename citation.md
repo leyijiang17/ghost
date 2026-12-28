@@ -1,6 +1,6 @@
 Citation information is forthcoming. If you use `ghost` in your work in
 the meantime, please cite the GitHub repository:
-<to put github link>.
+<https://github.com/leyijiang17/ghost>.
 
 <!--
 When a preprint or paper is available, replace this page with the

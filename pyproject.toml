@@ -28,6 +28,10 @@ classifiers = [
 ]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pot>=0.9"]
 
+[project.urls]
+Homepage = "https://github.com/leyijiang17/ghost"
+Issues = "https://github.com/leyijiang17/ghost/issues"
+
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "build", "matplotlib", "scikit-image", "scanpy", "nbconvert", "ipykernel"]
 docs = ["sphinx>=7", "furo", "myst-nb"]
