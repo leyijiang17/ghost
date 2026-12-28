@@ -1,0 +1,14 @@
+{
+  "title": "GHOST: Gene-regulation and Homeostasis in Optimal Single-cell Transport",
+  "upload_type": "software",
+  "license": "mit",
+  "keywords": ["optimal transport", "single-cell", "gene regulation", "Hodge decomposition"],
+  "creators": [
+    {"name": "Harrington, Heather A."},
+    {"name": "Jamneshan, Asgar"},
+    {"name": "Jiang, Leyi"},
+    {"name": "Keller-Ressel, Martin"},
+    {"name": "Maggs, Kelly"},
+    {"name": "Wiesmann, Maximilian"}
+  ]
+}

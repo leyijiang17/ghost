@@ -30,6 +30,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.10", "pot>=0.9"]
 
 [project.urls]
 Homepage = "https://github.com/leyijiang17/ghost"
+Documentation = "https://gene-regulation-and-homeostasis-in-optimal-singlecell-transport.readthedocs.io/en/latest/"
 Issues = "https://github.com/leyijiang17/ghost/issues"
 
 [project.optional-dependencies]
