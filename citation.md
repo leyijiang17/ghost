@@ -2,7 +2,7 @@ If you use `ghost` in your work, please cite the paper:
 
 > H. A. Harrington, A. Jamneshan, L. Jiang, M. Keller-Ressel, K. Maggs and M. Wiesmann.
 > *GHOST: Gene-regulation and Homeostasis in Optimal Single-cell Transport.*
-> arXiv:2612.46729, 2026. <https://arxiv.org/abs/2612.46729>
+> arXiv:2612.46729, 2026. [https://arxiv.org/abs/2612.46729](https://arxiv.org/abs/2612.46729)
 
 ```bibtex
 @misc{harrington2026ghost,
@@ -16,6 +16,6 @@ If you use `ghost` in your work, please cite the paper:
 }
 ```
 
-The software is archived on Zenodo; its DOI always points to the latest release:
-<https://doi.org/10.5281/zenodo.25715532>. The code is at
-<https://github.com/leyijiang17/ghost>.
+The software is archived on Zenodo; with DOI:
+[https://doi.org/10.5281/zenodo.25715532](https://doi.org/10.5281/zenodo.25715532). The code is at
+[https://github.com/leyijiang17/ghost](https://github.com/leyijiang17/ghost).
