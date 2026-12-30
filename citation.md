@@ -1,18 +1,21 @@
-Citation information is forthcoming. If you use `ghost` in your work in
-the meantime, please cite the Zenodo archive:
-[https://doi.org/10.5281/zenodo.25715532](https://doi.org/10.5281/zenodo.25715532).
+If you use `ghost` in your work, please cite the paper:
 
-<!--
-When a preprint or paper is available, replace this page with the
-canonical citation and a BibTeX block, for example:
+> H. A. Harrington, A. Jamneshan, L. Jiang, M. Keller-Ressel, K. Maggs and M. Wiesmann.
+> *GHOST: Gene-regulation and Homeostasis in Optimal Single-cell Transport.*
+> arXiv:2612.46729, 2026. <https://arxiv.org/abs/2612.46729>
 
 ```bibtex
-@article{...,
-  title   = {...},
-  author  = {...},
-  journal = {...},
-  year    = {...},
-  doi     = {...},
+@misc{harrington2026ghost,
+  author        = {Harrington, Heather A. and Jamneshan, Asgar and Jiang, Leyi and Keller-Ressel, Martin and Maggs, Kelly and Wiesmann, Maximilian},
+  title         = {{GHOST}: Gene-regulation and Homeostasis in Optimal Single-cell Transport},
+  year          = {2026},
+  eprint        = {2612.46729},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  url           = {https://arxiv.org/abs/2612.46729},
 }
 ```
--->
+
+The software is archived on Zenodo; its DOI always points to the latest release:
+<https://doi.org/10.5281/zenodo.25715532>. The code is at
+<https://github.com/leyijiang17/ghost>.
